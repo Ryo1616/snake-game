@@ -25,3 +25,19 @@ ctx.fillStyle = "red";
 ctx.fillRect(350,200, GRID_SIZE,GRID_SIZE);
 }
 setInterval(update, 100);
+
+document.addEventListener("keydown", function(event){
+    if((event.key === "ArrowUp"|| event.key === "w") && dy !== 1){
+        dx = 0;
+        dy = -1;
+    }else if((event.key === "ArrowDown"|| event.key === "s") && dy !== -1){
+        dx = 0;
+        dy = 1;
+    }else if((event.key === "ArrowLeft"|| event.key === "a") && dx !== 1){
+        dx = -1;
+        dy = 0;
+    }else if((event.key === "ArrowRight"|| event.key === "d") && dx !== -1){
+        dx = 1;
+        dy = 0;
+    }
+});
