@@ -4,25 +4,44 @@ const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
 const GRID_SIZE = 20;
+const TILE_COUNT = canvas.width / GRID_SIZE;
 
-let snakeX = 5;
-let snakeY = 5;
+let snake =[
+    {x:5, y:5},
+    {x:4, y:5},
+    {x:3, y:5}
+];
+
+let food = {x: 10, y: 10};
 
 let dx = 1;
 let dy = 0;
 
 function update() {
-    snakeX += dx;
-    snakeY += dy;
+    const head = {
+        x: snake[0].x + dx, 
+        y: snake[0].y + dy
+    };
+
+    snake.unshift(head);
+
+    if (head.x === food.x && head.y === food.y) {
+        food.x = Math.floor(Math.random() * TILE_COUNT);
+        food.y = Math.floor(Math.random() * TILE_COUNT);
+    } else {
+        snake.pop();
+    }
 
 
 ctx.clearRect(0, 0, canvas.width, canvas.height);
 
 ctx.fillStyle = "lime";
-ctx.fillRect(snakeX * GRID_SIZE, snakeY * GRID_SIZE, GRID_SIZE,GRID_SIZE);
+for (let part of snake){
+    ctx.fillRect(part.x * GRID_SIZE, part.y * GRID_SIZE, GRID_SIZE,GRID_SIZE);
+}
 
 ctx.fillStyle = "red";
-ctx.fillRect(350,200, GRID_SIZE,GRID_SIZE);
+ctx.fillRect(food.x * GRID_SIZE, food.y * GRID_SIZE, GRID_SIZE,GRID_SIZE);
 }
 setInterval(update, 100);
 
