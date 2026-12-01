@@ -17,11 +17,29 @@ let food = {x: 10, y: 10};
 let dx = 1;
 let dy = 0;
 
+let isGameOver = false;
+
 function update() {
+
+    if(isGameOver) return;
+
     const head = {
         x: snake[0].x + dx, 
         y: snake[0].y + dy
     };
+
+    if(head.x < 0 || head.x >= TILE_COUNT || head.y < 0 || head.y >= TILE_COUNT)
+    {
+        gameOver();
+        return;
+    }
+
+    for(let part of snake){
+        if(head.x === part.x && head.y === part.y){
+            gameOver();
+            return;
+        }
+    }
 
     snake.unshift(head);
 
@@ -43,6 +61,17 @@ for (let part of snake){
 ctx.fillStyle = "red";
 ctx.fillRect(food.x * GRID_SIZE, food.y * GRID_SIZE, GRID_SIZE,GRID_SIZE);
 }
+
+function gameOver(){
+    isGameOver = true;
+
+    ctx.fillstyle = "white";
+    ctx.font = "40px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Game Over", canvas.width / 2, canvas.height / 2);
+}
+
+
 setInterval(update, 100);
 
 document.addEventListener("keydown", function(event){
