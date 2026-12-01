@@ -18,6 +18,8 @@ let dx = 1;
 let dy = 0;
 
 let isGameOver = false;
+const scoreElement = document.getElementById("score");
+let score = 0;
 
 function update() {
 
@@ -44,6 +46,8 @@ function update() {
     snake.unshift(head);
 
     if (head.x === food.x && head.y === food.y) {
+        score += 10;
+        scoreElement.textContent = "スコア: " + score;
         food.x = Math.floor(Math.random() * TILE_COUNT);
         food.y = Math.floor(Math.random() * TILE_COUNT);
     } else {
@@ -65,10 +69,27 @@ ctx.fillRect(food.x * GRID_SIZE, food.y * GRID_SIZE, GRID_SIZE,GRID_SIZE);
 function gameOver(){
     isGameOver = true;
 
-    ctx.fillstyle = "white";
+    ctx.fillStyle = "red";
     ctx.font = "40px sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("Game Over", canvas.width / 2, canvas.height / 2);
+
+    ctx.font = "18px sans-serif";
+    ctx.fillText("スペースキーでリトライ",canvas.width/2, canvas.height/2 + 30);
+}
+
+function resetGame(){
+    snake = [
+        {x:5, y:5},
+        {x:4, y:5},
+        {x:3, y:5}
+    ];
+    food = {x: 10, y: 10};
+    dx = 1;
+    dy = 0;
+    isGameOver = false;
+    score = 0;
+    scoreElement.textContent = "スコア: 0";
 }
 
 
@@ -87,5 +108,10 @@ document.addEventListener("keydown", function(event){
     }else if((event.key === "ArrowRight"|| event.key === "d") && dx !== -1){
         dx = 1;
         dy = 0;
+    }
+
+    if(event.key === " " && isGameOver){
+        resetGame();
+        return
     }
 });
