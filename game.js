@@ -1,4 +1,3 @@
-// 第1回：ここにJavaScriptのコードを書いていきます
 const canvas = document.getElementById("gameCanvas");
 
 const ctx = canvas.getContext("2d");
@@ -17,13 +16,13 @@ let food = {x: 10, y: 10};
 let dx = 1;
 let dy = 0;
 
-let isGameOver = false;
+let gameState = "title";
 const scoreElement = document.getElementById("score");
 let score = 0;
 
 function update() {
 
-    if(isGameOver) return;
+    if(gameState !== "playing") return;
 
     const head = {
         x: snake[0].x + dx, 
@@ -66,8 +65,21 @@ ctx.fillStyle = "red";
 ctx.fillRect(food.x * GRID_SIZE, food.y * GRID_SIZE, GRID_SIZE,GRID_SIZE);
 }
 
+function drawTitle(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "lime";
+    ctx.font = "40px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("スネークゲーム", canvas.width / 2, canvas.height / 2 - 20);
+    ctx.fillStyle = "white";
+    ctx.font = "18px sans-serif";
+    ctx.fillText("スペースキーでスタート", canvas.width / 2, canvas.height /2 + 30);
+
+}
+
 function gameOver(){
-    isGameOver = true;
+    gameState = "gameover";
 
     ctx.fillStyle = "red";
     ctx.font = "40px sans-serif";
@@ -87,15 +99,25 @@ function resetGame(){
     food = {x: 10, y: 10};
     dx = 1;
     dy = 0;
-    isGameOver = false;
+    gameState = "playing";
     score = 0;
     scoreElement.textContent = "スコア: 0";
 }
 
+drawTitle();
 
 setInterval(update, 100);
 
 document.addEventListener("keydown", function(event){
+
+    if(event.key === " " && (gameState === "title" || gameState === "gameover")){
+        resetGame();
+        return
+    }
+
+    if(gameState !== "playing") return;
+
+
     if((event.key === "ArrowUp"|| event.key === "w") && dy !== 1){
         dx = 0;
         dy = -1;
@@ -110,7 +132,7 @@ document.addEventListener("keydown", function(event){
         dy = 0;
     }
 
-    if(event.key === " " && isGameOver){
+    if(event.key === " " && (gameState === "title" || gameState === "gameover")){
         resetGame();
         return
     }
